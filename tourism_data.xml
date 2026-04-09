@@ -1,0 +1,1071 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<tourism_guide>
+
+  <meta>
+    <city>Agadir</city>
+    <country>Morocco</country>
+    <currency>MAD</currency>
+    <language>English</language>
+    <description>Explore Agadir: beaches, culture, adventure, and authentic Moroccan experiences.</description>
+  </meta>
+
+  
+
+  <places>
+
+    
+    <place id="p1">
+      <name>Agadir Beach</name>
+      <category>beach</category>
+      <subcategory>Urban Beach</subcategory>
+      <rating>4.6</rating>
+      <reviews>3240</reviews>
+      <price_mad>0</price_mad>
+      <price_label>Free</price_label>
+      <duration>3h</duration>
+      <hours>24/7</hours>
+      <area>City Centre</area>
+      <image>https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&amp;h=500&amp;fit=crop</image>
+      <description>10 km of pristine golden sand stretching along a crescent bay. The beach is well-maintained with lifeguards in summer, umbrella rentals, and water sports facilities. Perfect for swimming, sunbathing, and watching Atlantic sunsets.</description>
+      <tip>Arrive before 9am for fewer crowds and excellent light for photography. The beach transforms into a vibrant market in late afternoon with local food vendors.</tip>
+      <tags>
+        <tag>beach</tag>
+        <tag>family</tag>
+        <tag>free</tag>
+        <tag>swimming</tag>
+        <tag>sunset</tag>
+      </tags>
+      <coordinates>
+        <lat>30.3906</lat>
+        <lng>-9.6244</lng>
+      </coordinates>
+    </place>
+
+    <place id="p2">
+      <name>Taghazout Beach</name>
+      <category>beach</category>
+      <subcategory>Surf Destination</subcategory>
+      <rating>4.8</rating>
+      <reviews>2890</reviews>
+      <price_mad>0</price_mad>
+      <price_label>Free</price_label>
+      <duration>4h</duration>
+      <hours>24/7</hours>
+      <area>18 km North</area>
+      <image>https://images.unsplash.com/photo-1474288857677-d802cbc574b1?w=800&amp;h=500&amp;fit=crop</image>
+      <description>World-famous surf village with consistent Atlantic waves, colorful fishing boats, and bohemian cafés. The beach features dramatic golden cliffs, small coves, and a vibrant international community of surfers and digital nomads.</description>
+      <tip>Hash Point offers waves for experienced surfers. Watch sunset from the cliffs with a mint tea—it's free and unforgettable. Best swell: September to March.</tip>
+      <tags>
+        <tag>surf</tag>
+        <tag>beach</tag>
+        <tag>adventure</tag>
+        <tag>photography</tag>
+        <tag>backpacker</tag>
+      </tags>
+      <coordinates>
+        <lat>30.5338</lat>
+        <lng>-9.7083</lng>
+      </coordinates>
+    </place>
+
+    <place id="p3">
+      <name>Legzira Beach</name>
+      <category>beach</category>
+      <subcategory>Natural Wonder</subcategory>
+      <rating>4.7</rating>
+      <reviews>1560</reviews>
+      <price_mad>0</price_mad>
+      <price_label>Free</price_label>
+      <duration>2h</duration>
+      <hours>6am - 8pm</hours>
+      <area>45 km South</area>
+      <image>https://images.unsplash.com/photo-1507392313343-583f20917fcc?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Stunning red sandstone cliffs frame this remote beach with natural rock arches. The dramatic geology creates spectacular photo opportunities, especially at golden hour. Less crowded than main beaches, perfect for contemplative walks.</description>
+      <tip>Visit during low tide to explore caves and hidden rock formations. Bring water—no facilities nearby. The sunset here rivals any Instagram-famous location.</tip>
+      <tags>
+        <tag>beach</tag>
+        <tag>photography</tag>
+        <tag>nature</tag>
+        <tag>geology</tag>
+        <tag>remote</tag>
+      </tags>
+      <coordinates>
+        <lat>30.0400</lat>
+        <lng>-9.5600</lng>
+      </coordinates>
+    </place>
+
+    <place id="p4">
+      <name>Tamraght Beach</name>
+      <category>beach</category>
+      <subcategory>Fishing Village Beach</subcategory>
+      <rating>4.5</rating>
+      <reviews>890</reviews>
+      <price_mad>0</price_mad>
+      <price_label>Free</price_label>
+      <duration>2h</duration>
+      <hours>24/7</hours>
+      <area>15 km North</area>
+      <image>https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Authentic fishing village beach with colorful boats anchored offshore. Watch fishermen bring in the daily catch each morning. Small beach cafés serve ultra-fresh fish for lunch, and the atmosphere is genuinely local.</description>
+      <tip>Eat fresh grilled fish directly from the boats. Chat with fishermen who share stories about their trade. Early morning light is magical for photography.</tip>
+      <tags>
+        <tag>beach</tag>
+        <tag>authentic</tag>
+        <tag>fishing</tag>
+        <tag>local</tag>
+        <tag>food</tag>
+      </tags>
+      <coordinates>
+        <lat>30.4900</lat>
+        <lng>-9.7400</lng>
+      </coordinates>
+    </place>
+
+    
+    <place id="p5">
+      <name>Paradise Valley</name>
+      <category>nature</category>
+      <subcategory>Gorge &amp;Pools</subcategory>
+      <rating>4.9</rating>
+      <reviews>2800</reviews>
+      <price_mad>80</price_mad>
+      <price_label>Transport: 80 DH</price_label>
+      <duration>5h</duration>
+      <hours>9am - 5pm</hours>
+      <area>60 km East</area>
+      <image>https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Dramatic gorge carved through Atlas foothills with emerald rock pools fed by mountain streams. Towering canyon walls, natural water slides, and numerous swimming holes. One of Morocco's most spectacular natural sites.</description>
+      <tip>Spring (March-May) offers the fullest water levels. Pack lunch—bring no money (guides coordinate). Wear water shoes. Photos here are exceptional.</tip>
+      <tags>
+        <tag>nature</tag>
+        <tag>swimming</tag>
+        <tag>hiking</tag>
+        <tag>photography</tag>
+        <tag>day-trip</tag>
+      </tags>
+      <coordinates>
+        <lat>30.6167</lat>
+        <lng>-9.4333</lng>
+      </coordinates>
+    </place>
+
+    <place id="p6">
+      <name>Souss-Massa National Park</name>
+      <category>nature</category>
+      <subcategory>Wildlife Reserve</subcategory>
+      <rating>4.7</rating>
+      <reviews>650</reviews>
+      <price_mad>20</price_mad>
+      <price_label>Entry: 20 DH</price_label>
+      <duration>3h</duration>
+      <hours>7am - 6pm</hours>
+      <area>40 km South</area>
+      <image>https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&amp;h=500&amp;fit=crop</image>
+      <description>33,000 hectares of protected coastal wetland where flamingos, herons, and endangered Northern Bald Ibis thrive. Diverse ecosystems: sandy beaches, dunes, argan forests, and saltwater lagoons. Critical breeding ground for migratory birds.</description>
+      <tip>Hire a ranger guide (100 DH) for authentic wildlife knowledge. October-April: peak season for flamingo populations. Bring binoculars and patience.</tip>
+      <tags>
+        <tag>wildlife</tag>
+        <tag>birdwatching</tag>
+        <tag>nature</tag>
+        <tag>photography</tag>
+        <tag>ecology</tag>
+      </tags>
+      <coordinates>
+        <lat>30.0667</lat>
+        <lng>-9.6500</lng>
+      </coordinates>
+    </place>
+
+    <place id="p7">
+      <name>Anti-Atlas Mountains Trek</name>
+      <category>nature</category>
+      <subcategory>Mountain Hiking</subcategory>
+      <rating>4.6</rating>
+      <reviews>420</reviews>
+      <price_mad>150</price_mad>
+      <price_label>Guide: 150 DH</price_label>
+      <duration>6h</duration>
+      <hours>8am - 3pm</hours>
+      <area>50 km South</area>
+      <image>https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Hiking trails through the rugged Anti-Atlas range with panoramic valley views, traditional Berber villages, and ancient argan forests. Moderate to challenging routes accommodate different fitness levels. Experience authentic mountain culture.</description>
+      <tip>Hire a local guide for cultural insights and safety. Start early to avoid afternoon heat. Bring 3+ liters of water. Photography enthusiasts: golden hour is spectacular.</tip>
+      <tags>
+        <tag>hiking</tag>
+        <tag>mountains</tag>
+        <tag>culture</tag>
+        <tag>adventure</tag>
+        <tag>fitness</tag>
+      </tags>
+      <coordinates>
+        <lat>30.2500</lat>
+        <lng>-9.2500</lng>
+      </coordinates>
+    </place>
+
+    <place id="p8">
+      <name>Argan Tree Grove &amp; Cooperative</name>
+      <category>nature</category>
+      <subcategory>Agricultural Heritage</subcategory>
+      <rating>4.4</rating>
+      <reviews>780</reviews>
+      <price_mad>0</price_mad>
+      <price_label>Free visit</price_label>
+      <duration>1.5h</duration>
+      <hours>8am - 5pm</hours>
+      <area>35 km inland</area>
+      <image>https://images.unsplash.com/photo-1500382017468-7049fae79e0e?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Women-run cooperatives where visitors watch traditional argan oil extraction by hand. Meet artisan producers, learn production methods, and understand the cultural significance. Buy direct at fair-trade prices—40% cheaper than medina shops.</description>
+      <tip>Culinary argan oil (drizzled on bread) differs from cosmetic grade. Support women producers directly. Best months: October-November during harvest.</tip>
+      <tags>
+        <tag>women-led</tag>
+        <tag>agriculture</tag>
+        <tag>shopping</tag>
+        <tag>authentic</tag>
+        <tag>fair-trade</tag>
+      </tags>
+      <coordinates>
+        <lat>30.3000</lat>
+        <lng>-8.8000</lng>
+      </coordinates>
+    </place>
+
+    
+    <place id="p9">
+      <name>Agadir Oufella Ruins</name>
+      <category>culture</category>
+      <subcategory>Historic Fortress</subcategory>
+      <rating>4.5</rating>
+      <reviews>1890</reviews>
+      <price_mad>0</price_mad>
+      <price_label>Free</price_label>
+      <duration>1.5h</duration>
+      <hours>24/7 - Best at sunset</hours>
+      <area>Hilltop North</area>
+      <image>https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Ruins of 16th-century Portuguese fortress destroyed in the devastating 1960 earthquake that rebuilt Agadir. Now a monument with panoramic views of the entire bay. Stone foundations tell stories of colonial history and local resilience.</description>
+      <tip>Arrive 20 minutes before sunset. The golden light sweeps across the bay and illuminates the city. Bring water and good walking shoes for uneven paths.</tip>
+      <tags>
+        <tag>history</tag>
+        <tag>views</tag>
+        <tag>photography</tag>
+        <tag>monument</tag>
+        <tag>sunset</tag>
+      </tags>
+      <coordinates>
+        <lat>30.4378</lat>
+        <lng>-9.6044</lng>
+      </coordinates>
+    </place>
+
+    <place id="p10">
+      <name>Agadir Medina (New Medina)</name>
+      <category>culture</category>
+      <subcategory>Traditional Market</subcategory>
+      <rating>4.3</rating>
+      <reviews>1200</reviews>
+      <price_mad>0</price_mad>
+      <price_label>Free (shopping optional)</price_label>
+      <duration>2h</duration>
+      <hours>9am - 6pm</hours>
+      <area>City Centre</area>
+      <image>https://images.unsplash.com/photo-1548013146-72479768bada?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Reconstructed traditional medina featuring authentic souks, craft workshops, and local artisans. Rebuilt after 1960 earthquake using traditional Moroccan architecture: narrow alleyways, blue doors, intricate tilework. Less touristy than Marrakech.</description>
+      <tip>Bargaining is expected. Visit cooperative workshops to support craftspeople directly. Wednesday mornings are busiest. Don't miss the carpet weavers.</tip>
+      <tags>
+        <tag>culture</tag>
+        <tag>shopping</tag>
+        <tag>handicrafts</tag>
+        <tag>traditional</tag>
+        <tag>architecture</tag>
+      </tags>
+      <coordinates>
+        <lat>30.4200</lat>
+        <lng>-9.6000</lng>
+      </coordinates>
+    </place>
+
+    <place id="p11">
+      <name>Taroudant Medina (Red City)</name>
+      <category>culture</category>
+      <subcategory>Day Trip - Historic Medina</subcategory>
+      <rating>4.8</rating>
+      <reviews>2100</reviews>
+      <price_mad>60</price_mad>
+      <price_label>Bus: 60 DH round-trip</price_label>
+      <duration>6h</duration>
+      <hours>All day</hours>
+      <area>90 km East</area>
+      <image>https://images.unsplash.com/photo-1541123603104-852fc5f408d8?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Called 'Little Marrakech', Taroudant's rose-pink ramparts date from the 16th century. Enclosing a beautiful medina with traditional souks, quiet riads, and authentic atmosphere. Fewer tourists than Marrakech, more genuine Moroccan experience.</description>
+      <tip>Rent a calèche (horse carriage) for 80 DH—negotiate from 150 DH initial offer. The full rampart tour reveals incredible mountain views and traditional neighborhoods.</tip>
+      <tags>
+        <tag>culture</tag>
+        <tag>history</tag>
+        <tag>medina</tag>
+        <tag>authentic</tag>
+        <tag>day-trip</tag>
+      </tags>
+      <coordinates>
+        <lat>30.4700</lat>
+        <lng>-8.8833</lng>
+      </coordinates>
+    </place>
+
+    <place id="p12">
+      <name>Hassan II Mosque (Sidi Moussa District)</name>
+      <category>culture</category>
+      <subcategory>Religious Architecture</subcategory>
+      <rating>4.4</rating>
+      <reviews>560</reviews>
+      <price_mad>0</price_mad>
+      <price_label>Free (respectful dress required)</price_label>
+      <duration>1h</duration>
+      <hours>Prayer times except</hours>
+      <area>City Centre</area>
+      <image>https://images.unsplash.com/photo-1572158147818-7a7c0ad4a1fc?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Beautiful modern mosque with traditional Islamic architecture. Visitors can observe the courtyard and beautiful tilework (women cannot enter prayer hall). Demonstrates contemporary Moroccan religious practice and architectural design.</description>
+      <tip>Dress respectfully: covered shoulders and knees. Remove shoes in courtyard. Visit outside prayer times. Friday afternoons are quietest for photography.</tip>
+      <tags>
+        <tag>religious</tag>
+        <tag>architecture</tag>
+        <tag>culture</tag>
+        <tag>photography</tag>
+        <tag>respect</tag>
+      </tags>
+      <coordinates>
+        <lat>30.4300</lat>
+        <lng>-9.6100</lng>
+      </coordinates>
+    </place>
+
+    
+    <place id="p13">
+      <name>Dune Buggy Tour - Souss Valley</name>
+      <category>adventure</category>
+      <subcategory>Off-Road Adventure</subcategory>
+      <rating>4.5</rating>
+      <reviews>1340</reviews>
+      <price_mad>400</price_mad>
+      <price_label>Tour: 350-500 DH</price_label>
+      <duration>2h</duration>
+      <hours>8am - 6pm</hours>
+      <area>30 km North</area>
+      <image>https://images.unsplash.com/photo-1551998335-20fcff2a9f1c?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Guided quad bike tours through dry riverbeds, argan forests, and desert terrain. Professional guides, safety equipment included. Experience Moroccan countryside dynamically, exploring areas inaccessible on foot.</description>
+      <tip>Group discounts (4+) available—negotiate 30% off. Early morning tours are cooler and offer better photography light. Wear protective gear—sand gets everywhere!</tip>
+      <tags>
+        <tag>adventure</tag>
+        <tag>off-road</tag>
+        <tag>adrenaline</tag>
+        <tag>family</tag>
+        <tag>group</tag>
+      </tags>
+      <coordinates>
+        <lat>30.5000</lat>
+        <lng>-9.6000</lng>
+      </coordinates>
+    </place>
+
+    <place id="p14">
+      <name>Camel Trek at Sunset</name>
+      <category>adventure</category>
+      <subcategory>Desert Experience</subcategory>
+      <rating>4.6</rating>
+      <reviews>1800</reviews>
+      <price_mad>200</price_mad>
+      <price_label>Trek: 150-300 DH</price_label>
+      <duration>2.5h</duration>
+      <hours>4pm - 7:30pm</hours>
+      <area>Souss Plain</area>
+      <image>https://images.unsplash.com/photo-1509570341551-c2b9ee37a5c9?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Guided camel trek through agricultural plains during golden hour. Gentle, flat terrain suitable for first-timers. Experience traditional Bedouin lifestyle while watching the sun paint the sky in orange and pink.</description>
+      <tip>Book through your accommodation for 30% savings—avoid hotel markups. Sunset direction varies seasonally. Wear layers; desert gets cold after dark.</tip>
+      <tags>
+        <tag>adventure</tag>
+        <tag>camel</tag>
+        <tag>sunset</tag>
+        <tag>family</tag>
+        <tag>experience</tag>
+      </tags>
+      <coordinates>
+        <lat>30.3800</lat>
+        <lng>-9.5500</lng>
+      </coordinates>
+    </place>
+
+    <place id="p15">
+      <name>Crocoile Park (Reptile Zoo)</name>
+      <category>adventure</category>
+      <subcategory>Wildlife Park</subcategory>
+      <rating>4.2</rating>
+      <reviews>890</reviews>
+      <price_mad>50</price_mad>
+      <price_label>Entry: 40-60 DH</price_label>
+      <duration>1.5h</duration>
+      <hours>9am - 7pm</hours>
+      <area>City North</area>
+      <image>https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Zoological park featuring Nile crocodiles, snakes, and other reptiles native to Morocco. Educational shows, interactive experiences, and photography opportunities. Well-maintained facilities with informative signage.</description>
+      <tip>Videos and feeding times: 11am and 3pm. Children under 10 get 50% discount. Clearest photos during morning light. Gift shop has reasonable prices.</tip>
+      <tags>
+        <tag>wildlife</tag>
+        <tag>family</tag>
+        <tag>education</tag>
+        <tag>photography</tag>
+        <tag>indoor</tag>
+      </tags>
+      <coordinates>
+        <lat>30.4500</lat>
+        <lng>-9.5800</lng>
+      </coordinates>
+    </place>
+
+    <place id="p16">
+      <name>Sunset Viewpoint - Corniche Market</name>
+      <category>adventure</category>
+      <subcategory>Scenic Viewpoint</subcategory>
+      <rating>4.7</rating>
+      <reviews>2340</reviews>
+      <price_mad>0</price_mad>
+      <price_label>Free</price_label>
+      <duration>1h</duration>
+      <hours>10am - 10pm</hours>
+      <area>Corniche Waterfront</area>
+      <image>https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Popular waterfront promenade with restaurants, cafés, and market stalls overlooking the Atlantic. Watch sunset over the water while enjoying fresh orange juice and local snacks. Lively atmosphere with locals and tourists.</description>
+      <tip>Arrive 30 minutes before sunset for best light and spacing. Negotiate juice prices (usually 5-8 DH). Evening atmosphere is magical; street musicians perform regularly.</tip>
+      <tags>
+        <tag>sunset</tag>
+        <tag>views</tag>
+        <tag>market</tag>
+        <tag>food</tag>
+        <tag>social</tag>
+      </tags>
+      <coordinates>
+        <lat>30.4100</lat>
+        <lng>-9.6300</lng>
+      </coordinates>
+    </place>
+
+  </places>
+
+  
+
+  <restaurants>
+
+    
+    <restaurant id="r1">
+      <name>Agadir Fish Market Grills</name>
+      <category>food</category>
+      <subcategory>Fresh Seafood</subcategory>
+      <price_level>budget</price_level>
+      <price_label>50 - 150 DH</price_label>
+      <price_mad>100</price_mad>
+      <rating>4.7</rating>
+      <reviews>1240</reviews>
+      <hours>6am - 10pm</hours>
+      <area>Port District</area>
+      <image>https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Authentic fish market where visitors buy fresh-caught fish directly from fishermen, then pay vendors 20 DH to grill it on the spot. Ultra-fresh, ultra-cheap. Watch your meal being prepared. This is where locals eat.</description>
+      <tip>Go 7-9am when the catch arrives fresh. Point at fish, negotiate price, hand to grill vendor. Bring small cash bills. Eat at communal tables—meet locals over breakfast.</tip>
+      <tags>
+        <tag>seafood</tag>
+        <tag>local</tag>
+        <tag>authentic</tag>
+        <tag>budget</tag>
+        <tag>fresh</tag>
+      </tags>
+    </restaurant>
+
+    <restaurant id="r2">
+      <name>Talborjt Street Food Market</name>
+      <category>food</category>
+      <subcategory>Street Food</subcategory>
+      <price_level>budget</price_level>
+      <price_label>20 - 60 DH</price_label>
+      <price_mad>35</price_mad>
+      <rating>4.6</rating>
+      <reviews>890</reviews>
+      <hours>5pm - midnight</hours>
+      <area>Talborjt Neighborhood</area>
+      <image>https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Neighborhood where locals actually eat—not for tourists. Street stalls serving harira soup, msemen flatbread, grilled brochettes, and fresh-squeezed orange juice. Authentic, cheap, delicious. Zero tourist markup.</description>
+      <tip>A complete meal (harira, msemen, mint tea) costs ~30 DH. Go after 6pm when everything is freshly made. Ask for 'amlou wa khobz'—almond-argan dip with bread.</tip>
+      <tags>
+        <tag>streetfood</tag>
+        <tag>local</tag>
+        <tag>budget</tag>
+        <tag>authentic</tag>
+        <tag>breakfast</tag>
+      </tags>
+    </restaurant>
+
+    <restaurant id="r3">
+      <name>Café Bab El Marsa</name>
+      <category>food</category>
+      <subcategory>Mint Tea &amp;Pastries</subcategory>
+      <price_level>budget</price_level>
+      <price_label>10 - 30 DH</price_label>
+      <price_mad>15</price_mad>
+      <rating>4.5</rating>
+      <reviews>650</reviews>
+      <hours>7am - 10pm</hours>
+      <area>Port Gate</area>
+      <image>https://images.unsplash.com/photo-1493857671505-72967e2e2760?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Traditional Moroccan café serving perfect mint tea, Moroccan coffee, and fresh pastries. Blue and white interior, local clientele, authentic atmosphere. No pretense, just good food and hospitality.</description>
+      <tip>Order 'atay' (mint tea) with Moroccan pastries called 'msemen'. 15 DH gets you a perfect tea, pastry, and conversation with friendly locals. Sit outside to watch harbor traffic.</tip>
+      <tags>
+        <tag>cafe</tag>
+        <tag>tea</tag>
+        <tag>pastries</tag>
+        <tag>local</tag>
+        <tag>cheap</tag>
+      </tags>
+    </restaurant>
+
+    <restaurant id="r4">
+      <name>Restaurant Amazouz</name>
+      <category>food</category>
+      <subcategory>Moroccan Home Cooking</subcategory>
+      <price_level>budget</price_level>
+      <price_label>60 - 120 DH</price_label>
+      <price_mad>80</price_mad>
+      <rating>4.4</rating>
+      <reviews>520</reviews>
+      <hours>12pm - 10pm</hours>
+      <area>Medina</area>
+      <image>https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Small family-run restaurant serving authentic Moroccan dishes: tagines, couscous, pastillas. Home-style cooking, generous portions, welcoming atmosphere. No menu—ask what's being prepared today.</description>
+      <tip>Tagine with chicken and preserved lemons is excellent. Couscous served on Fridays. Arrive hungry. The owner speaks English and loves telling stories about Agadir.</tip>
+      <tags>
+        <tag>moroccan</tag>
+        <tag>family</tag>
+        <tag>budget</tag>
+        <tag>authentic</tag>
+        <tag>tagine</tag>
+      </tags>
+    </restaurant>
+
+    <restaurant id="r5">
+      <name>Taghazout Village Cafés</name>
+      <category>food</category>
+      <subcategory>Surfer Breakfast</subcategory>
+      <price_level>budget</price_level>
+      <price_label>15 - 40 DH</price_label>
+      <price_mad>25</price_mad>
+      <rating>4.5</rating>
+      <reviews>780</reviews>
+      <hours>7am - 10pm</hours>
+      <area>Taghazout Village</area>
+      <image>https://images.unsplash.com/photo-1541123603104-852fc5f408d8?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Simple village cafés serving the legendary surfer breakfast: strong coffee, warm msemen flatbread, amlou almond-argan dip, and wild honey. Bohemian atmosphere, meeting place for surfers and digital nomads.</description>
+      <tip>Order 'café avec lait' and 'amlou' for 20 DH. It keeps you satisfied for hours. These cafés are community hubs—you'll meet fellow travelers. Free WiFi at most.</tip>
+      <tags>
+        <tag>cafe</tag>
+        <tag>breakfast</tag>
+        <tag>surfer</tag>
+        <tag>budget</tag>
+        <tag>social</tag>
+      </tags>
+    </restaurant>
+
+    
+    <restaurant id="r6">
+      <name>Jour et Nuit Plage</name>
+      <category>food</category>
+      <subcategory>Moroccan Coastal</subcategory>
+      <price_level>midrange</price_level>
+      <price_label>150 - 300 DH</price_label>
+      <price_mad>200</price_mad>
+      <rating>4.6</rating>
+      <reviews>1560</reviews>
+      <hours>12pm - 11pm</hours>
+      <area>Beach Promenade</area>
+      <image>https://images.unsplash.com/photo-1493857671505-72967e2e2760?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Landmark beachfront restaurant with ocean views, quality Moroccan cuisine, and impeccable service. Grilled sea bass with chermoula (cilantro herb sauce) is signature dish. Watch sunset over drinks and dinner.</description>
+      <tip>Book sunset seating in advance. The grilled sea bass is exceptional—250 DH. Service is attentive without being intrusive. Desserts are homemade and wonderful.</tip>
+      <tags>
+        <tag>moroccan</tag>
+        <tag>seafood</tag>
+        <tag>views</tag>
+        <tag>romantic</tag>
+        <tag>sunset</tag>
+      </tags>
+    </restaurant>
+
+    <restaurant id="r7">
+      <name>Mezzo Mezzo Marina</name>
+      <category>food</category>
+      <subcategory>Mediterranean Fusion</subcategory>
+      <price_level>midrange</price_level>
+      <price_label>120 - 250 DH</price_label>
+      <price_mad>180</price_mad>
+      <rating>4.5</rating>
+      <reviews>940</reviews>
+      <hours>11am - 11pm</hours>
+      <area>Marina District</area>
+      <image>https://images.unsplash.com/photo-1503442097167-eb85899235bc?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Popular restaurant blending Moroccan and Mediterranean cuisine. Consistent quality, friendly international staff, relaxed atmosphere. Lunch menu (12-3pm) offers same food at 20% discount.</description>
+      <tip>Lamb tagine with prunes and almonds is generously portioned and delicious. Lunch special is perfect value. Staff speaks multiple languages—very accommodating.</tip>
+      <tags>
+        <tag>mediterranean</tag>
+        <tag>fusion</tag>
+        <tag>midrange</tag>
+        <tag>lunch</tag>
+        <tag>marina</tag>
+      </tags>
+    </restaurant>
+
+    <restaurant id="r8">
+      <name>Riad Sla</name>
+      <category>food</category>
+      <subcategory>Traditional Moroccan</subcategory>
+      <price_level>midrange</price_level>
+      <price_label>140 - 280 DH</price_label>
+      <price_mad>200</price_mad>
+      <rating>4.7</rating>
+      <reviews>1120</reviews>
+      <hours>12:30pm - 10:30pm</hours>
+      <area>Old Medina</area>
+      <image>https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Beautiful restored riad with traditional courtyard, fountain, and Moroccan tiling. Restaurant serves authentic cuisine in elegant setting. Mix of locals and travelers. Warm hospitality and attention to detail.</description>
+      <tip>Couscous on Fridays is spectacular. Arrive before 7pm to get courtyard seating. The pastilla (crispy phyllo pastry) is a must-try. Photography inside is encouraged.</tip>
+      <tags>
+        <tag>moroccan</tag>
+        <tag>traditional</tag>
+        <tag>riad</tag>
+        <tag>architecture</tag>
+        <tag>cultural</tag>
+      </tags>
+    </restaurant>
+
+    <restaurant id="r9">
+      <name>La Marelle Pizzeria</name>
+      <category>food</category>
+      <subcategory>Italian Pizza</subcategory>
+      <price_level>midrange</price_level>
+      <price_label>80 - 180 DH</price_label>
+      <price_mad>120</price_mad>
+      <rating>4.4</rating>
+      <reviews>680</reviews>
+      <hours>6pm - 11pm</hours>
+      <area>City Centre</area>
+      <image>https://images.unsplash.com/photo-1565123409695-7b5ef63df2ef?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Italian-run pizzeria with wood-fired oven and authentic recipes. Quality ingredients, thin crust, generous toppings. Good break from Moroccan cuisine if needed. Also serves pasta and salads.</description>
+      <tip>Margherita pizza is pure and perfect—100 DH. Four Cheese is creamy and delicious—110 DH. Popular with expats; friendly Italian owner shares stories.</tip>
+      <tags>
+        <tag>italian</tag>
+        <tag>pizza</tag>
+        <tag>pasta</tag>
+        <tag>international</tag>
+        <tag>casual</tag>
+      </tags>
+    </restaurant>
+
+    <restaurant id="r10">
+      <name>Café Sessanta</name>
+      <category>food</category>
+      <subcategory>Modern Café</subcategory>
+      <price_level>midrange</price_level>
+      <price_label>30 - 80 DH</price_label>
+      <price_mad>50</price_mad>
+      <rating>4.6</rating>
+      <reviews>850</reviews>
+      <hours>8am - 10pm</hours>
+      <area>City Centre</area>
+      <image>https://images.unsplash.com/photo-1545665225-f10e5a5b1c6b?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Contemporary café with specialty coffee, smoothie bowls, sandwiches, and pastries. Clean, modern aesthetic, good WiFi, comfortable seating. Mix of Moroccan classics and international options.</description>
+      <tip>Avocado toast is excellent—50 DH. Cappuccino is precisely made—20 DH. Laptop-friendly with outlets. Staff is patient with slow coffee drinkers.</tip>
+      <tags>
+        <tag>cafe</tag>
+        <tag>coffee</tag>
+        <tag>modern</tag>
+        <tag>wifi</tag>
+        <tag>healthy</tag>
+      </tags>
+    </restaurant>
+
+    
+    <restaurant id="r11">
+      <name>Le Jardin d'Eau</name>
+      <category>food</category>
+      <subcategory>Fine Dining Moroccan</subcategory>
+      <price_level>premium</price_level>
+      <price_label>300 - 600 DH</price_label>
+      <price_mad>450</price_mad>
+      <rating>4.8</rating>
+      <reviews>720</reviews>
+      <hours>12:30pm - 3pm, 7:30pm - 11pm</hours>
+      <area>Secteur Touristique</area>
+      <image>https://images.unsplash.com/photo-1447521910424-3086fa3441ab?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Upscale garden restaurant with lush landscaping, refined Moroccan cuisine, and attentive service. Weekend evenings feature live Gnawa music. Bastilla au pigeon (pigeon pastry) is exceptional. Celebrate-worthy destination.</description>
+      <tip>Reserve well ahead for Friday/Saturday live music. Order bastilla in advance. Menu du jour (set menu) at 350 DH offers best value. Dress code: smart casual.</tip>
+      <tags>
+        <tag>fine-dining</tag>
+        <tag>moroccan</tag>
+        <tag>romantic</tag>
+        <tag>live-music</tag>
+        <tag>celebration</tag>
+      </tags>
+    </restaurant>
+
+    <restaurant id="r12">
+      <name>Belushi's Hostel Restaurant</name>
+      <category>food</category>
+      <subcategory>Social Dining</subcategory>
+      <price_level>midrange</price_level>
+      <price_label>100 - 200 DH</price_label>
+      <price_mad>150</price_mad>
+      <rating>4.5</rating>
+      <reviews>1340</reviews>
+      <hours>8am - 11pm</hours>
+      <area>Backpacker Quarter</area>
+      <image>https://images.unsplash.com/photo-1555939594-58d7cb561404?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Infamous backpacker hub with lively atmosphere, cheap food, strong drinks, and excellent for meeting travelers. Food is simple but good—burgers, fish, kebabs. Perfect social experience.</description>
+      <tip>Thursday-Saturday night: join group dinners and parties. Prices are negotiated for groups. Perfect place to find travel companions or join tours.</tip>
+      <tags>
+        <tag>backpacker</tag>
+        <tag>social</tag>
+        <tag>budget</tag>
+        <tag>party</tag>
+        <tag>travelers</tag>
+      </tags>
+    </restaurant>
+
+    <restaurant id="r13">
+      <name>Restaurant Sofiana</name>
+      <category>food</category>
+      <subcategory>Seafood Grill</subcategory>
+      <price_level>premium</price_level>
+      <price_label>250 - 500 DH</price_label>
+      <price_mad>350</price_mad>
+      <rating>4.7</rating>
+      <reviews>650</reviews>
+      <hours>12pm - 11pm</hours>
+      <area>Beachfront</area>
+      <image>https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Upscale beachfront restaurant specializing in fresh grilled fish and seafood. Beautiful ocean views, excellent wine selection, refined service. Watch sunset while eating the catch of the day.</description>
+      <tip>Ask staff which fish is freshest today. Grilled sea bass (loup de mer) is outstanding. Prices are high but justified by quality and ambiance. Evening reservations essential.</tip>
+      <tags>
+        <tag>seafood</tag>
+        <tag>beachfront</tag>
+        <tag>premium</tag>
+        <tag>views</tag>
+        <tag>special-occasion</tag>
+      </tags>
+    </restaurant>
+
+    <restaurant id="r14">
+      <name>Puur Luxe Dining</name>
+      <category>food</category>
+      <subcategory>International Gourmet</subcategory>
+      <price_level>premium</price_level>
+      <price_label>400 - 800 DH</price_label>
+      <price_mad>600</price_mad>
+      <rating>4.9</rating>
+      <reviews>420</reviews>
+      <hours>7:30pm - 11pm (Dinner only)</hours>
+      <area>Luxury Hotel Zone</area>
+      <image>https://images.unsplash.com/photo-1579954587562-40aa08e4b321?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Haute cuisine with Moroccan influences and international techniques. Multi-course tasting menus, wine pairings, chef's table option. Michelin-aspirational destination. Dress code strictly enforced.</description>
+      <tip>Book 2+ weeks ahead. Dietary restrictions accommodated with advance notice. Wine pairings 150 DH per course. Photography limited—ask permission. Definitely for special celebrations.</tip>
+      <tags>
+        <tag>fine-dining</tag>
+        <tag>gourmet</tag>
+        <tag>international</tag>
+        <tag>luxury</tag>
+        <tag>special-occasion</tag>
+      </tags>
+    </restaurant>
+
+  </restaurants>
+
+  
+
+  <activities>
+
+    
+    <activity id="a1">
+      <name>Surf Lessons - Taghazout</name>
+      <category>adventure</category>
+      <subcategory>Water Sport</subcategory>
+      <rating>4.7</rating>
+      <reviews>1240</reviews>
+      <price_mad>300</price_mad>
+      <price_label>250 - 400 DH</price_label>
+      <duration>3h</duration>
+      <hours>8am - 5pm (multiple sessions)</hours>
+      <area>Taghazout Beach</area>
+      <image>https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Certified surf schools offering beginner to advanced lessons. Equipment included: board, wetsuit, guide. Consistent Atlantic swells, professional instructors, progression-focused training. Perfect mix of learning and fun.</description>
+      <tip>Book directly with schools on beach, not hotels (30-40% savings). Surf Berbere and Surf Maroc are reputable. Best swell: September-March. Beginners progress fastest in morning sessions.</tip>
+      <tags>
+        <tag>surf</tag>
+        <tag>adventure</tag>
+        <tag>beginner-friendly</tag>
+        <tag>sport</tag>
+        <tag>water</tag>
+      </tags>
+    </activity>
+
+    <activity id="a2">
+      <name>Paddleboarding - Calm Bay</name>
+      <category>adventure</category>
+      <subcategory>Water Sport - Peaceful</subcategory>
+      <rating>4.5</rating>
+      <reviews>680</reviews>
+      <price_mad>150</price_mad>
+      <price_label>120 - 180 DH</price_label>
+      <duration>2h</duration>
+      <hours>9am - 5pm</hours>
+      <area>Agadir Bay</area>
+      <image>https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Stand-up paddleboarding in calm bay waters. Low-impact, suitable for all ages. Explore coastline from water perspective, spot marine life, experience peace on the water. Lessons included for beginners.</description>
+      <tip>Early morning (8-10am) is calmest water. Bring sunscreen—you're on water with sun reflection. Instructors are patient. Kids as young as 8 can participate with adult.</tip>
+      <tags>
+        <tag>paddleboard</tag>
+        <tag>water</tag>
+        <tag>peaceful</tag>
+        <tag>family</tag>
+        <tag>beginner</tag>
+      </tags>
+    </activity>
+
+    <activity id="a3">
+      <name>Kitesurfing - Advanced Only</name>
+      <category>adventure</category>
+      <subcategory>Extreme Water Sport</subcategory>
+      <rating>4.6</rating>
+      <reviews>520</reviews>
+      <price_mad>400</price_mad>
+      <price_label>350 - 500 DH</price_label>
+      <duration>2.5h</duration>
+      <hours>9am - 4pm (wind-dependent)</hours>
+      <area>Taghazout Area</area>
+      <image>https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Adrenaline-packed kitesurfing for experienced athletes. Consistent Atlantic winds, experienced guides, thrilling experience. Requires basic water sports skills. For the brave and capable.</description>
+      <tip>Pre-check wind reports—activity depends on conditions. Lesson prerequisite: basic swimming and water comfort. Physics and technique matter more than strength. Fall hard and laugh harder.</tip>
+      <tags>
+        <tag>kitesurf</tag>
+        <tag>extreme</tag>
+        <tag>adventure</tag>
+        <tag>advanced</tag>
+        <tag>adrenaline</tag>
+      </tags>
+    </activity>
+
+    
+    <activity id="a4">
+      <name>Quad Biking - Desert Adventure</name>
+      <category>adventure</category>
+      <subcategory>Off-Road</subcategory>
+      <rating>4.5</rating>
+      <reviews>1560</reviews>
+      <price_mad>400</price_mad>
+      <price_label>300 - 500 DH</price_label>
+      <duration>2.5h</duration>
+      <hours>8am - 6pm</hours>
+      <area>Souss Valley</area>
+      <image>https://images.unsplash.com/photo-1551998335-20fcff2a9f1c?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Guided quad bike tours through riverbeds, argan forests, and desert terrain. Thrilling but safe. Professional guides, equipment provided, scenic routes. Popular family activity and adrenaline rush.</description>
+      <tip>Group discounts (4+) available—negotiate 30% off. Morning tours are cooler. Wear long sleeves for sand protection. Go off the beaten trail for better photos and experiences.</tip>
+      <tags>
+        <tag>adventure</tag>
+        <tag>off-road</tag>
+        <tag>family</tag>
+        <tag>adrenaline</tag>
+        <tag>outdoor</tag>
+      </tags>
+    </activity>
+
+    <activity id="a5">
+      <name>Dune Buggy Racing</name>
+      <category>adventure</category>
+      <subcategory>Off-Road - High Speed</subcategory>
+      <rating>4.4</rating>
+      <reviews>890</reviews>
+      <price_mad>500</price_mad>
+      <price_label>400 - 600 DH</price_label>
+      <duration>2h</duration>
+      <hours>7am - 5pm</hours>
+      <area>Desert Area South</area>
+      <image>https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe3e?w=800&amp;h=500&amp;fit=crop</image>
+      <description>High-speed dune buggy driving for experienced drivers. Race across sand dunes, experience G-forces, conquer challenging terrain. Safety gear included. For thrill-seekers only.</description>
+      <tip>International driving license required. Early morning best conditions. Expect sand everywhere—bring change of clothes. Photos of you driving available for purchase.</tip>
+      <tags>
+        <tag>dune-buggy</tag>
+        <tag>racing</tag>
+        <tag>extreme</tag>
+        <tag>adventure</tag>
+        <tag>thrill</tag>
+      </tags>
+    </activity>
+
+    <activity id="a6">
+      <name>Mountain Biking - Trail Adventure</name>
+      <category>adventure</category>
+      <subcategory>Cycling - Mountain</subcategory>
+      <rating>4.6</rating>
+      <reviews>640</reviews>
+      <price_mad>250</price_mad>
+      <price_label>200 - 350 DH</price_label>
+      <duration>3h</duration>
+      <hours>8am - 2pm</hours>
+      <area>Anti-Atlas Foothills</area>
+      <image>https://images.unsplash.com/photo-1602088113235-229c19758e9f?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Mountain biking trails through foothills with varied terrain. Professional guides, quality bikes provided, scenic routes. Mix of technical challenges and beautiful views. Intermediate level recommended.</description>
+      <tip>Helmet mandatory. Bring 2+ liters water. Moderate fitness needed. Trails connect traditional villages—cultural stops included. Photography stops for Instagram moments.</tip>
+      <tags>
+        <tag>mountain-bike</tag>
+        <tag>adventure</tag>
+        <tag>nature</tag>
+        <tag>fitness</tag>
+        <tag>outdoor</tag>
+      </tags>
+    </activity>
+
+    
+    <activity id="a7">
+      <name>Moroccan Cooking Class</name>
+      <category>culture</category>
+      <subcategory>Cultural Experience</subcategory>
+      <rating>4.8</rating>
+      <reviews>980</reviews>
+      <price_mad>250</price_mad>
+      <price_label>200 - 300 DH</price_label>
+      <duration>3h</duration>
+      <hours>9:30am start or 4pm start</hours>
+      <area>Local Home/Riad</area>
+      <image>https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Learn to cook authentic Moroccan dishes from local chef. Market visit to select ingredients, hands-on preparation of 2-3 dishes, and enjoy your meal. Includes recipes and tips to recreate at home.</description>
+      <tip>Morning class includes full breakfast-into-lunch. Afternoon class makes dinner. Vegetarian options available. Bring appetite and open mind. You'll leave with recipes and Moroccan cooking knowledge.</tip>
+      <tags>
+        <tag>cooking</tag>
+        <tag>culture</tag>
+        <tag>food</tag>
+        <tag>experience</tag>
+        <tag>hands-on</tag>
+      </tags>
+    </activity>
+
+    <activity id="a8">
+      <name>Berber Village Visit &amp;Tea</name>
+      <category>culture</category>
+      <subcategory>Cultural Immersion</subcategory>
+      <rating>4.7</rating>
+      <reviews>1100</reviews>
+      <price_mad>150</price_mad>
+      <price_label>100 - 200 DH</price_label>
+      <duration>3h</duration>
+      <hours>9am - 5pm</hours>
+      <area>Anti-Atlas Villages</area>
+      <image>https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Visit authentic Berber village, meet families, hear stories, share traditional mint tea and bread. Respectful cultural exchange. See daily life outside tourism infrastructure. Guides are usually village members.</description>
+      <tip>Learn basic Berber phrases—locals love it. Ask permission before photographing people. Bring small gifts (school supplies appreciated). Support local women's cooperatives.</tip>
+      <tags>
+        <tag>culture</tag>
+        <tag>immersion</tag>
+        <tag>berber</tag>
+        <tag>authentic</tag>
+        <tag>community</tag>
+      </tags>
+    </activity>
+
+    <activity id="a9">
+      <name>Argan Oil Spa Treatment</name>
+      <category>culture</category>
+      <subcategory>Wellness &amp; Beauty</subcategory>
+      <rating>4.6</rating>
+      <reviews>720</reviews>
+      <price_mad>300</price_mad>
+      <price_label>250 - 400 DH</price_label>
+      <duration>2h</duration>
+      <hours>10am - 6pm</hours>
+      <area>City Centre Spa</area>
+      <image>https://images.unsplash.com/photo-1535576661577-b7edd4587205?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Authentic Moroccan hammam experience followed by argan oil massage and facial. Heated steam rooms, traditional scrubbing, expert massage. Deeply relaxing and rejuvenating. Perfect after adventure activities.</description>
+      <tip>Wear swimwear in hammam. Female-only sessions available. Arrive 15 minutes early. Drink plenty water. Argan oil has anti-aging properties—your skin will feel amazing.</tip>
+      <tags>
+        <tag>wellness</tag>
+        <tag>spa</tag>
+        <tag>relaxation</tag>
+        <tag>argan</tag>
+        <tag>pampering</tag>
+      </tags>
+    </activity>
+
+    
+    <activity id="a10">
+      <name>Night Photography Tour</name>
+      <category>adventure</category>
+      <subcategory>Photography Experience</subcategory>
+      <rating>4.7</rating>
+      <reviews>560</reviews>
+      <price_mad>200</price_mad>
+      <price_label>150 - 250 DH</price_label>
+      <duration>2.5h</duration>
+      <hours>6:30pm - 9pm</hours>
+      <area>City Viewpoints</area>
+      <image>https://images.unsplash.com/photo-1606933248051-5ce98adc0d1d?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Learn night photography from professional photographer. City lights, light painting, long exposure techniques. Visit multiple viewpoints as darkness falls. End with photos from the best sunset location.</description>
+      <tip>Bring tripod if you have one. DSLR or good phone camera sufficient. Photographer provides composition and setting guidance. You leave with stunning photos and new skills.</tip>
+      <tags>
+        <tag>photography</tag>
+        <tag>education</tag>
+        <tag>night</tag>
+        <tag>art</tag>
+        <tag>experience</tag>
+      </tags>
+    </activity>
+
+    <activity id="a11">
+      <name>Fishing Trip - Traditional Method</name>
+      <category>adventure</category>
+      <subcategory>Traditional Experience</subcategory>
+      <rating>4.4</rating>
+      <reviews>450</reviews>
+      <price_mad>350</price_mad>
+      <price_label>300 - 400 DH</price_label>
+      <duration>4h</duration>
+      <hours>5:30am - 9:30am</hours>
+      <area>Agadir Bay</area>
+      <image>https://images.unsplash.com/photo-1507278955454-22cb91d3d5d7?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Join local fishermen on traditional boat before dawn. Learn fishing techniques, understand daily life at sea, feel the rhythm of ocean work. You might help with the catch, or just observe and learn.</description>
+      <tip>Wake up early—it's worth it. Wear layers; morning ocean is cold. Bring seasickness pills if prone. You can eat part of the catch for breakfast. Incredibly authentic experience.</tip>
+      <tags>
+        <tag>fishing</tag>
+        <tag>traditional</tag>
+        <tag>authentic</tag>
+        <tag>early-morning</tag>
+        <tag>local</tag>
+      </tags>
+    </activity>
+
+    <activity id="a12">
+      <name>Yoga &amp; Meditation Retreat - Half Day</name>
+      <category>culture</category>
+      <subcategory>Wellness &amp; Mindfulness</subcategory>
+      <rating>4.8</rating>
+      <reviews>680</reviews>
+      <price_mad>180</price_mad>
+      <price_label>150 - 220 DH</price_label>
+      <duration>2.5h</duration>
+      <hours>7am or 4pm sessions</hours>
+      <area>Beachfront Studio</area>
+      <image>https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&amp;h=500&amp;fit=crop</image>
+      <description>Yoga and meditation session with ocean views and sea breeze. Experienced instructors adapt to all levels. Mix of postures, breathing, and mindfulness. Profoundly calming and energizing.</description>
+      <tip>Morning session: sunrise and energy. Evening session: sunset and relaxation. Bring yoga mat (or provided). Wear comfortable clothes. Leave phone behind. Your mind will thank you.</tip>
+      <tags>
+        <tag>yoga</tag>
+        <tag>meditation</tag>
+        <tag>wellness</tag>
+        <tag>mindfulness</tag>
+        <tag>relaxation</tag>
+      </tags>
+    </activity>
+
+  </activities>
+
+</tourism_guide>

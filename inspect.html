@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Generate and Inspect HTML</title>
+</head>
+<body>
+    <h1>HTML Generation Test</h1>
+    <pre id="output" style="background: #f0f0f0; padding: 20px; border-radius: 8px; overflow: auto; height: 600px;"></pre>
+    
+    <script>
+        Promise.all([
+            fetch('tourism_data.xml').then(r => r.text()),
+            fetch('tourism.xsl').then(r => r.text())
+        ]).then(function(responses) {
+            var xmlText = responses[0];
+            var xsltText = responses[1];
+            
+            var parser = new DOMParser();
+            var xmlDoc = parser.parseFromString(xmlText, 'application/xml');
+            var xsltDoc = parser.parseFromString(xsltText, 'application/xml');
+            
+            var processor = new XSLTProcessor();
+            processor.importStylesheet(xsltDoc);
+            var result = processor.transformToFragment(xmlDoc, document);
+            
+            // Create a temporary div to inspect
+            var temp = document.createElement('div');
+            temp.appendChild(result.cloneNode(true));
+            var html = temp.innerHTML;
+            
+            // Count elements
+            var restaurantSection = html.match(/id="section-restaurants"([\s\S]*?)id="section-activities"/)[0];
+            var cardMatches = restaurantSection.match(/<div class="card"/g) || [];
+            
+            document.getElementById('output').innerHTML = 
+                'Cards found: ' + cardMatches.length + '\n\n' +
+                '=== RESTAURANT SECTION ===\n' +
+                restaurantSection.substring(0, 2000) + '\n...';
+            
+        }).catch(err => {
+            document.getElementById('output').innerHTML = 'Error: ' + err.message;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test - Restaurants Display</title>
+     <style>
+        body { font-family: Arial; margin: 0; padding: 20px; background: #f5f5f5; }
+        section { margin: 20px 0; padding: 20px; background: white; border-radius: 8px; }
+        h2 { color: #333; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .card { padding: 15px; background: #fafafa; border: 1px solid #ddd; border-radius: 8px; }
+        .card h3 { margin-top: 0; }
+        .debug { background: #fff3cd; border: 1px solid #ffc107; padding: 10px; margin: 10px 0; border-radius: 4px; }
+        .error { background: #f8d7da; border: 1px solid #f5c6cb; padding: 10px; margin: 10px 0; border-radius: 4px; color: red; }
+    </style>
+</head>
+<body>
+    <h1>Test - Check Restaurants Display</h1>
+    
+    <div id="status" class="debug"></div>
+    <div id="errors"></div>
+    
+    <div id="content"></div>
+    
+    <script>
+        Promise.all([
+            fetch('tourism_data.xml').then(r => r.text()),
+            fetch('tourism.xsl').then(r => r.text())
+        ]).then(responses => {
+            var xmlText = responses[0];
+            var xsltText = responses[1];
+            const parser = new DOMParser();
+            const xmlDoc = parser.parseFromString(xmlText, 'application/xml');
+            const xsltDoc = parser.parseFromString(xsltText, 'application/xml');
+            
+            // Check for parsing errors
+            if (xmlDoc.getElementsByTagName('parsererror').length) {
+                document.getElementById('errors').innerHTML = '<div class="error">XML Error: ' + xmlDoc.getElementsByTagName('parsererror')[0].textContent + '</div>';
+                return;
+            }
+            
+            if (xsltDoc.getElementsByTagName('parsererror').length) {
+                document.getElementById('errors').innerHTML = '<div class="error">XSLT Error: ' + xsltDoc.getElementsByTagName('parsererror')[0].textContent + '</div>';
+                return;
+            }
+            
+            const processor = new XSLTProcessor();
+            processor.importStylesheet(xsltDoc);
+            const result = processor.transformToFragment(xmlDoc, document);
+            
+            // Add to page
+            document.getElementById('content').appendChild(result);
+            
+            // Count restaurants
+            const restaurantSection = document.getElementById('section-restaurants');
+            const cards = restaurantSection ? restaurantSection.querySelectorAll('.card') : [];
+            
+            document.getElementById('status').innerHTML = '✓ Transformation successful. Found ' + cards.length + ' restaurant cards.';
+            
+        }).catch(err => {
+            document.getElementById('errors').innerHTML = '<div class="error">Error: ' + err.message + '</div>';
+        });
+    </script>
+</body>
+</html>

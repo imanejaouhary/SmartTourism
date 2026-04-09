@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Debug - Restaurant Cards</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .debug-section { margin: 20px 0; padding: 20px; background: #f0f0f0; border-radius: 8px; }
+        .count { font-weight: bold; color: #333; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1>Debug Page - Check Restaurant Cards</h1>
+    
+    <div id="debug"></div>
+    
+    <script>
+        var debug = document.getElementById('debug');
+        
+        Promise.all([
+            fetch('tourism_data.xml').then(r => r.text()),
+            fetch('tourism.xsl').then(r => r.text())
+        ]).then(function(responses) {
+            var xmlText = responses[0];
+            var xsltText = responses[1];
+            
+            var parser = new DOMParser();
+            var xmlDoc = parser.parseFromString(xmlText, 'application/xml');
+            var xsltDoc = parser.parseFromString(xsltText, 'application/xml');
+            
+            // Check parsing errors
+            if (xmlDoc.getElementsByTagName('parsererror').length > 0) {
+                debug.innerHTML += '<div class="debug-section error">XML ERROR: ' + xmlDoc.getElementsByTagName('parsererror')[0].textContent + '</div>';
+                return;
+            }
+            
+            if (xsltDoc.getElementsByTagName('parsererror').length > 0) {
+                debug.innerHTML += '<div class="debug-section error">XSLT ERROR: ' + xsltDoc.getElementsByTagName('parsererror')[0].textContent + '</div>';
+                return;
+            }
+            
+            debug.innerHTML += '<div class="debug-section success">✓ XML and XSLT parsed successfully</div>';
+            
+            // Check restaurants in XML
+            var restaurants = xmlDoc.getElementsByTagName('restaurant');
+            debug.innerHTML += '<div class="debug-section"><span class="count">Restaurants in XML: ' + restaurants.length + '</span>'; 
+            
+            if (restaurants.length > 0) {
+                debug.innerHTML += '<br>First restaurant element: ' + restaurants[0].getElementsByTagName('name')[0].textContent;
+                debug.innerHTML += '<br>Category: ' + restaurants[0].getElementsByTagName('category')[0].textContent;
+            }
+            debug.innerHTML += '</div>';
+            
+            // Transform
+            try {
+                var processor = new XSLTProcessor();
+                processor.importStylesheet(xsltDoc);
+                var result = processor.transformToFragment(xmlDoc, document);
+                
+                debug.innerHTML += '<div class="debug-section success">✓ XSLT transformation successful</div>';
+                
+                // Count cards in result
+                var restaurantGrid = result.getElementById('grid-restaurants');
+                if (restaurantGrid) {
+                    var cards = restaurantGrid.querySelectorAll('.card');
+                    debug.innerHTML += '<div class="debug-section"><span class="count">Restaurant cards in result: ' + cards.length + '</span>';
+                    
+                    if (cards.length > 0) {
+                        var card = cards[0];
+                        debug.innerHTML += '<br>First card HTML: <pre>' + card.outerHTML.substring(0, 500) + '...</pre>';
+                    } else {
+                        debug.innerHTML += '<br><span class="error">× No cards found in grid!</span>';
+                    }
+                    debug.innerHTML += '</div>';
+                } else {
+                    debug.innerHTML += '<div class="debug-section error">× grid-restaurants element not found!</div>';
+                }
+                
+                // Try to find section-restaurants
+                var restaurantSection = result.getElementById('section-restaurants');
+                if (restaurantSection) {
+                    debug.innerHTML += '<div class="debug-section success">✓ section-restaurants found</div>';
+                } else {
+                    debug.innerHTML += '<div class="debug-section error">× section-restaurants NOT found</div>';
+                }
+                
+            } catch (err) {
+                debug.innerHTML += '<div class="debug-section error">XSLT ERROR: ' + err.message + '</div>';
+            }
+            
+        }).catch(function(err) {
+            debug.innerHTML += '<div class="debug-section error">Fetch Error: ' + err.message + '</div>';
+        });
+    </script>
+</body>
+</html>

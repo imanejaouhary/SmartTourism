@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Test XML Parsing</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .success { color: green; font-size: 18px; font-weight: bold; }
+    .error { color: red; font-size: 18px; font-weight: bold; }
+    pre { background: #eee; padding: 15px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>XML & XSLT Test</h1>
+  <div id="result"></div>
+  
+  <script>
+    async function testXML() {
+      const resultDiv = document.getElementById('result');
+      
+      try {
+        // Load XML
+        const xmlResponse = await fetch('tourism_data.xml');
+        const xmlText = await xmlResponse.text();
+        
+        // Parse XML
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+        
+        if (xmlDoc.getElementsByTagName('parsererror').length > 0) {
+          resultDiv.innerHTML = '<div class="error">❌ XML Parse Error:<br>' + xmlDoc.getElementsByTagName('parsererror')[0].textContent + '</div>';
+          return;
+        }
+        
+        // Check for items
+        const places = xmlDoc.getElementsByTagName('place');
+        const restaurants = xmlDoc.getElementsByTagName('restaurant');
+        const activities = xmlDoc.getElementsByTagName('activity');
+        
+        resultDiv.innerHTML = `
+          <div class="success">✅ XML is VALID!</div>
+          <pre>
+Places: ${places.length}
+Restaurants: ${restaurants.length}
+Activities: ${activities.length}
+
+Total items: ${places.length + restaurants.length + activities.length}
+
+JSON preview of first place:
+${JSON.stringify({
+  id: places[0]?.id,
+  name: places[0]?.querySelector('name')?.textContent,
+  image: places[0]?.querySelector('image')?.textContent?.substring(0, 60) + '...'
+}, null, 2)}
+          </pre>
+        `;
+      } catch (error) {
+        resultDiv.innerHTML = '<div class="error">❌ Error: ' + error.message + '</div>';
+      }
+    }
+    
+    testXML();
+  </script>
+</body>
+</html>

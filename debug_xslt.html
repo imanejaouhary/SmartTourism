@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>XSLT Test - Restaurants</title>
+    <style>
+        body { font-family: Arial; margin: 20px; background: #f5f5f5; }
+        .section { margin: 20px 0; padding: 20px; background: white; border-radius: 8px; }
+        .card { padding: 10px; margin: 10px 0; border: 1px solid #ddd; background: #fafafa; border-radius: 4px; }
+        h2 { color: #333; }
+        .card-title { font-weight: bold; margin: 10px 0; }
+        .count { color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <h1>XSLT Transformation Test</h1>
+    
+    <div id="status">Loading XML and XSLT...</div>
+    <div id="result"></div>
+    <div id="errors" style="color: red;"></div>
+    
+    <script>
+        Promise.all([
+            fetch('tourism_data.xml').then(r => r.text()),
+            fetch('tourism.xsl').then(r => r.text())
+        ]).then(function(responses) {
+            var xmlText = responses[0];
+            var xsltText = responses[1];
+            
+            var parser = new DOMParser();
+            var xmlDoc = parser.parseFromString(xmlText, 'application/xml');
+            var xsltDoc = parser.parseFromString(xsltText, 'application/xml');
+            
+            // Check errors
+            if (xmlDoc.getElementsByTagName('parsererror').length > 0) {
+                document.getElementById('errors').innerHTML = 'XML Error: ' + xmlDoc.getElementsByTagName('parsererror')[0].textContent;
+                return;
+            }
+            
+            if (xsltDoc.getElementsByTagName('parsererror').length > 0) {
+                document.getElementById('errors').innerHTML = 'XSLT Error: ' + xsltDoc.getElementsByTagName('parsererror')[0].textContent;
+                return;
+            }
+            
+            // Transform
+            var processor = new XSLTProcessor();
+            processor.importStylesheet(xsltDoc);
+            var result = processor.transformToFragment(xmlDoc, document);
+            
+            // Count elements
+            var places = result.querySelectorAll('#grid-places .card');
+            var restaurants = result.querySelectorAll('#grid-restaurants .card');
+            var activities = result.querySelectorAll('#grid-activities .card');
+            
+            document.getElementById('status').innerHTML = 
+                '<h2>Results:</h2>' +
+                '<p class="count">Places: ' + places.length + '</p>' +
+                '<p class="count">Restaurants: ' + restaurants.length + '</p>' +
+                '<p class="count">Activities: ' + activities.length + '</p>';
+            
+            // Show first few restaurants
+            if (restaurants.length > 0) {
+                var restaurantsDiv = document.createElement('div');
+                restaurantsDiv.className = 'section';
+                restaurantsDiv.innerHTML = '<h3>First 3 restaurants:</h3>';
+                
+                for (var i = 0; i < Math.min(3, restaurants.length); i++) {
+                    var card = restaurants[i];
+                    var titleEl = card.querySelector('.card-title');
+                    var title = titleEl ? titleEl.textContent : 'No title';
+                    restaurantsDiv.innerHTML += '<div class="card"><strong>' + title + '</strong></div>';
+                }
+                
+                document.getElementById('result').appendChild(restaurantsDiv);
+            } else {
+                document.getElementById('errors').innerHTML += '<p>No restaurants found!</p>';
+            }
+            
+        }).catch(function(err) {
+            document.getElementById('errors').innerHTML = 'Error: ' + err.message;
+        });
+    </script>
+</body>
+</html>

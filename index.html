@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Tourism Guide — Agadir</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ── DESIGN TOKENS ─────────────────────────── */
+        :root {
+            --bg:           #F7F2EA;
+            --bg-card:      #FDFAF5;
+            --border:       #E8DDD0;
+            --accent:       #C17B3C;
+            --accent-food:  #A63D2F;
+            --accent-trans: #4A7B6F;
+            --accent-hotel: #6B4E8A;
+            --text-dark:    #2C1810;
+            --text-body:    #5C4A38;
+            --text-muted:   #9E8B6E;
+            --text-faint:   #B5A48E;
+            --header-bg:    #2C1810;
+            --font-serif:   'Cormorant Garamond', Georgia, serif;
+            --font-sans:    'Outfit', system-ui, sans-serif;
+        }
+
+        /* ── PREFERENCE MODAL ────────────────────────── */
+        .preference-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(2px);
+        }
+
+        .preference-modal.hidden {
+            display: none;
+        }
+
+        .preference-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.3s ease both;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .preference-card h2 {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .preference-card .subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .preference-section {
+            margin-bottom: 32px;
+        }
+
+        .preference-section h3 {
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .checkbox-item:hover {
+            background: rgba(193,123,60,0.08);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 14px;
+            color: var(--text-body);
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .radio-item:hover {
+            background: rgba(193,123,60,0.08);
+        }
+
+        .radio-item input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+
+        .radio-item label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 14px;
+            color: var(--text-body);
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .time-slider {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--border);
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .time-value {
+            min-width: 45px;
+            text-align: right;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 14px;
+        }
+
+        .preference-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn-primary, .btn-secondary {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: var(--font-sans);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 4px 12px rgba(193,123,60,0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--border);
+            color: var(--text-body);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .preferences-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(193,123,60,0.4);
+            z-index: 99;
+            transition: all 0.15s ease;
+        }
+
+        .preferences-badge:hover {
+            transform: scale(1.05);
+        }
+
+        /* ── RESET ──────────────────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text-dark);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+        }
+
+        /* ── HEADER ─────────────────────────────────── */
+        .site-header {
+            background: var(--header-bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+        }
+
+        .header-rainbow {
+            height: 3px;
+            background: linear-gradient(90deg, #C17B3C, #A63D2F, #6B4E8A, #4A7B6F, #C17B3C);
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-food));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 4px 12px rgba(193,123,60,0.5);
+        }
+
+        .brand-title {
+            font-family: var(--font-serif);
+            font-size: clamp(20px, 4vw, 28px);
+            font-weight: 700;
+            color: #F5E6D0;
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
+
+        .brand-subtitle {
+            color: #9E7B55;
+            font-size: 11px;
+            margin-top: 3px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            font-family: var(--font-sans);
+        }
+
+        /* Tab navigation */
+        .tab-nav {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            color: #8A7060;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: var(--font-sans);
+            letter-spacing: 0.03em;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .tab-btn .tab-count {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 1px 7px;
+            font-size: 11px;
+        }
+
+        .tab-btn:not(.active) .tab-count {
+            background: rgba(255,255,255,0.08);
+            color: #6B5040;
+        }
+
+        /* ── MAIN CONTENT ────────────────────────────── */
+        .main-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        /* ── SECTION ─────────────────────────────────── */
+        .section {
+            margin-bottom: 64px;
+            display: block !important;
+            animation: fadeUp 0.3s ease both;
+        }
+
+        .section.hidden {
+            display: none !important;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 8px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(193,123,60,0.25);
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(26px, 5vw, 36px);
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
+
+        .section-sub {
+            font-family: var(--font-serif);
+            font-size: 15px;
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .section-description {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 28px;
+            font-family: var(--font-sans);
+        }
+
+        /* ── FILTER BAR ──────────────────────────────── */
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .filter-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #7A6550;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .filter-pill:hover,
+        .filter-pill.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(193,123,60,0.4);
+        }
+
+        /* ── CARD GRID ───────────────────────────────── */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* ── CARD ────────────────────────────────────── */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(193,123,60,0.15), 0 2px 8px rgba(0,0,0,0.08);
+            border-color: var(--accent);
+        }
+
+        .card-image-wrap {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .card-image-wrap img {
+            transform: scale(1.05);
+        }
+
+        .card-category-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-family: var(--font-sans);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .card-price-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(44, 24, 16, 0.85);
+            color: #F5E6D0;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-family: var(--font-sans);
+            backdrop-filter: blur(4px);
+        }
+
+        .card-body {
+            padding: 16px 18px 20px;
+        }
+
+        .card-title {
+            font-family: var(--font-serif);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: -0.01em;
+            margin-bottom: 6px;
+            line-height: 1.2;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .stars {
+            color: #C17B3C;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .stars-empty { color: #D4C4A8; }
+
+        .rating-num {
+            font-family: var(--font-serif);
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-left: 3px;
+        }
+
+        .meta-dot {
+            color: var(--border);
+            font-size: 10px;
+        }
+
+        .meta-text {
+            font-size: 12px;
+            color: var(--text-faint);
+            font-family: var(--font-sans);
+        }
+
+        .card-description {
+            font-family: var(--font-serif);
+            font-size: 14px;
+            color: var(--text-body);
+            line-height: 1.65;
+            margin-bottom: 14px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-tip {
+            background: linear-gradient(135deg, rgba(193,123,60,0.1), rgba(193,123,60,0.04));
+            border: 1px solid rgba(193,123,60,0.25);
+            border-left: 3px solid var(--accent);
+            border-radius: 6px;
+            padding: 10px 12px;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .tip-label {
+            background: var(--accent);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 2px 7px;
+            border-radius: 3px;
+            flex-shrink: 0;
+            margin-top: 1px;
+            font-family: var(--font-sans);
+        }
+
+        .tip-text {
+            font-family: var(--font-serif);
+            font-size: 13px;
+            color: var(--text-body);
+            line-height: 1.55;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .tag {
+            background: rgba(193,123,60,0.1);
+            color: var(--accent);
+            border: 1px solid rgba(193,123,60,0.25);
+            border-radius: 3px;
+            padding: 2px 8px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-family: var(--font-sans);
+        }
+
+        /* ── FOOTER ──────────────────────────────────── */
+        .site-footer {
+            background: var(--header-bg);
+            color: #9E7B55;
+            text-align: center;
+            padding: 28px 24px;
+            font-size: 13px;
+            font-family: var(--font-sans);
+        }
+
+        .site-footer strong {
+            color: var(--accent);
+            font-family: var(--font-serif);
+            font-size: 16px;
+        }
+
+        /* ── RESPONSIVE ──────────────────────────────── */
+        @media (max-width: 640px) {
+            .card-grid { grid-template-columns: 1fr; }
+            .header-inner { flex-direction: column; align-items: flex-start; }
+            .tab-nav { justify-content: flex-start; }
+        }
+
+        /* ── LOADING STATE ──────────────────────────── */
+        .loading {
+            text-align: center;
+            padding: 60px 24px;
+            color: var(--text-muted);
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- PREFERENCE MODAL -->
+    <div id="preferenceModal" class="preference-modal">
+        <div class="preference-card">
+            <h2>Planifiez Votre Visite 🧭</h2>
+            <p class="subtitle">Dites-nous vos préférences pour explorer Agadir</p>
+
+            <!-- Interests Section -->
+            <div class="preference-section">
+                <h3>Vos Intérêts</h3>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="int-beach" name="interests" value="beach">
+                        <label for="int-beach">🏖️ Plages & Détente</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="int-culture" name="interests" value="culture">
+                        <label for="int-culture">🏛️ Culture & Histoire</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="int-nature" name="interests" value="nature">
+                        <label for="int-nature">🌿 Nature & Randonnée</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="int-adventure" name="interests" value="adventure">
+                        <label for="int-adventure">🏄 Aventure & Sports</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="int-food" name="interests" value="food">
+                        <label for="int-food">🍽️ Gastronomie</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Budget Section -->
+            <div class="preference-section">
+                <h3>Budget par Personne</h3>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="budget-budget" name="budget" value="budget" checked>
+                        <label for="budget-budget">💰 Budget (< 100 DH)</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="budget-mid" name="budget" value="midrange">
+                        <label for="budget-mid">💳 Confortable (100-300 DH)</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="budget-premium" name="budget" value="premium">
+                        <label for="budget-premium">💎 Premium (> 300 DH)</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Time Section -->
+            <div class="preference-section">
+                <h3>Temps Disponible</h3>
+                <div class="slider-container">
+                    <input type="range" id="timeSlider" class="time-slider" min="1" max="6" value="3">
+                    <span class="time-value"><span id="timeValue">3</span>h</span>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="preference-buttons">
+                <button class="btn-primary" onclick="savePreferences()">Commencer</button>
+                <button class="btn-secondary" onclick="skipPreferences()">Plus tard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PREFERENCES BADGE (to modify preferences later) -->
+    <div class="preferences-badge" onclick="showPreferenceModal()" title="Modifier vos préférences">
+        ⚙️ Préférences
+    </div>
+
+    <!-- Container where transformed content will load -->
+    <div id="app">
+        <div class="loading">
+            <div class="loading-spinner"></div>
+            <p>Loading Smart Tourism Guide...</p>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * SMART TOURISM GUIDE — PREFERENCE SYSTEM
+         * Filters content based on user interests, budget, and time
+         */
+
+        // ─── PREFERENCES MANAGEMENT ───────────────────────────
+        var userPreferences = {
+            interests: [],
+            budget: 'budget',
+            time: 3,
+            hasAnswered: false
+        };
+
+        function loadPreferences() {
+            var stored = localStorage.getItem('tourismPreferences');
+            if (stored) {
+                userPreferences = JSON.parse(stored);
+            }
+        }
+
+        function savePreferences() {
+            // Get selected interests
+            var interestCheckboxes = document.querySelectorAll('input[name="interests"]:checked');
+            userPreferences.interests = Array.from(interestCheckboxes).map(cb => cb.value);
+
+            // Get selected budget
+            var budgetRadio = document.querySelector('input[name="budget"]:checked');
+            userPreferences.budget = budgetRadio ? budgetRadio.value : 'budget';
+
+            // Get time
+            var timeSlider = document.getElementById('timeSlider');
+            userPreferences.time = parseInt(timeSlider.value);
+
+            userPreferences.hasAnswered = true;
+
+            // Save to localStorage
+            localStorage.setItem('tourismPreferences', JSON.stringify(userPreferences));
+
+            // Hide modal and reload content with filters
+            document.getElementById('preferenceModal').classList.add('hidden');
+            loadContentAndFilter();
+        }
+
+        function skipPreferences() {
+            userPreferences.hasAnswered = true;
+            localStorage.setItem('tourismPreferences', JSON.stringify(userPreferences));
+            document.getElementById('preferenceModal').classList.add('hidden');
+            loadContentAndFilter();
+        }
+
+        function showPreferenceModal() {
+            document.getElementById('preferenceModal').classList.remove('hidden');
+            // Restore current values in form
+            restorePreferencesInForm();
+        }
+
+        function restorePreferencesInForm() {
+            // Restore interests
+            document.querySelectorAll('input[name="interests"]').forEach(cb => {
+                cb.checked = userPreferences.interests.includes(cb.value);
+            });
+
+            // Restore budget
+            var budgetRadio = document.querySelector('input[name="budget"][value="' + userPreferences.budget + '"]');
+            if (budgetRadio) budgetRadio.checked = true;
+
+            // Restore time
+            var timeSlider = document.getElementById('timeSlider');
+            if (timeSlider) {
+                timeSlider.value = userPreferences.time;
+                document.getElementById('timeValue').textContent = userPreferences.time;
+            }
+        }
+
+        // Update time display
+        if (document.getElementById('timeSlider')) {
+            document.getElementById('timeSlider').addEventListener('input', function() {
+                document.getElementById('timeValue').textContent = this.value;
+            });
+        }
+
+        // ─── FILTERING LOGIC ──────────────────────────────────
+        function matchesPreferences(item, itemType) {
+            // If no interests selected, show all
+            if (userPreferences.interests.length === 0) {
+                return true;
+            }
+
+            var itemCategory = item.getAttribute('data-category') || '';
+            var itemDuration = parseFloat(item.getAttribute('data-duration') || '0');
+            var itemPriceLevel = item.getAttribute('data-price-level') || '';
+
+            // Check interests
+            var interestMatch = userPreferences.interests.includes(itemCategory);
+            if (!interestMatch) return false;
+
+            // Check budget (for restaurants only)
+            if (itemPriceLevel && itemType === 'restaurants') {
+                if (userPreferences.budget === 'budget' && itemPriceLevel !== 'budget') {
+                    return false;
+                }
+                if (userPreferences.budget === 'midrange' && !['budget', 'midrange'].includes(itemPriceLevel)) {
+                    return false;
+                }
+                // premium: show all
+            }
+
+            // Check time
+            if (itemDuration > userPreferences.time) {
+                return false;
+            }
+
+            return true;
+        }
+
+        // ─── XSLT TRANSFORMATION ──────────────────────────────
+        function loadContentAndFilter() {
+            // Load both XML and XSLT files
+            Promise.all([
+                fetch('tourism_data.xml').then(r => r.text()),
+                fetch('tourism.xsl').then(r => r.text())
+            ]).then(function(responses) {
+                var xmlText = responses[0];
+                var xsltText = responses[1];
+                
+                // Parse XML and XSLT using DOMParser
+                var parser = new DOMParser();
+                var xmlDoc = parser.parseFromString(xmlText, 'application/xml');
+                var xsltDoc = parser.parseFromString(xsltText, 'application/xml');
+                
+                // Check for parsing errors
+                if (xmlDoc.getElementsByTagName('parsererror').length > 0) {
+                    var errorMsg = xmlDoc.getElementsByTagName('parsererror')[0].textContent;
+                    document.getElementById('app').innerHTML = '<div style="color:red;padding:20px;"><strong>Erreur XML:</strong> ' + errorMsg + '</div>';
+                    console.error('XML Parse Error:', errorMsg);
+                    return;
+                }
+                
+                if (xsltDoc.getElementsByTagName('parsererror').length > 0) {
+                    var errorMsg = xsltDoc.getElementsByTagName('parsererror')[0].textContent;
+                    document.getElementById('app').innerHTML = '<div style="color:red;padding:20px;"><strong>Erreur XSLT:</strong> ' + errorMsg + '</div>';
+                    console.error('XSLT Parse Error:', errorMsg);
+                    return;
+                }
+                
+                try {
+                    var processor = new XSLTProcessor();
+                    processor.importStylesheet(xsltDoc);
+                    var result = processor.transformToFragment(xmlDoc, document);
+                    
+                    var appContainer = document.getElementById('app');
+                    appContainer.innerHTML = '';
+                    appContainer.appendChild(result);
+                    
+                    // Apply preference filtering
+                    applyPreferenceFilters();
+                    
+                    // Initialize interactivity
+                    initializeInteractivity();
+                } catch (err) {
+                    console.error('XSLT Processing Error:', err);
+                    document.getElementById('app').innerHTML = '<div style="color:red;padding:20px;"><strong>Erreur Transformation:</strong> ' + err.message + '</div>';
+                }
+            }).catch(function(error) {
+                console.error('Fetch error:', error);
+                document.getElementById('app').innerHTML = '<div style="color:red;padding:20px;"><strong>Erreur chargement:</strong> ' + error.message + '</div>';
+            });
+        }
+
+        function applyPreferenceFilters() {
+            // Currently disabled - show all items
+            return;
+        }
+
+        // ─── INTERACTIVITY ────────────────────────────────────
+        function initializeInteractivity() {
+            window.showSection = function(name, btn) {
+                document.querySelectorAll(".section").forEach(function(s) {
+                    s.classList.add("hidden");
+                });
+                var target = document.getElementById("section-" + name);
+                if (target) {
+                    target.classList.remove("hidden");
+                }
+                document.querySelectorAll(".tab-btn").forEach(function(b) {
+                    b.classList.remove("active");
+                });
+                if (btn) {
+                    btn.classList.add("active");
+                }
+            };
+            
+            // Show first tab by default - COMMENTED OUT to show all sections
+            // var firstTab = document.querySelector(".tab-btn");
+            // if (firstTab) {
+            //     showSection("places", firstTab);
+            // }
+
+            window.filterCards = function(section, value, btn) {
+                var grid = document.getElementById("grid-" + section);
+                if (!grid) return;
+                var cards = grid.querySelectorAll(".card");
+                
+                cards.forEach(function(card) {
+                    // Check if card matches user preferences first
+                    if (userPreferences.interests.length > 0) {
+                        var prefMatch = matchesPreferences(card, section);
+                        if (!prefMatch) {
+                            card.style.display = "none";
+                            return;
+                        }
+                    }
+
+                    // Then apply additional filter
+                    if (value === "all") {
+                        card.style.display = "";
+                        card.style.animation = "fadeUp 0.25s ease both";
+                    } else {
+                        var cat = card.getAttribute("data-category") || "";
+                        var level = card.getAttribute("data-price-level") || "";
+                        var matches = cat === value || level === value;
+                        card.style.display = matches ? "" : "none";
+                        if (matches) {
+                            card.style.animation = "none";
+                            void card.offsetWidth;
+                            card.style.animation = "fadeUp 0.25s ease both";
+                        }
+                    }
+                });
+                
+                var filterBar = document.getElementById("filter-" + section);
+                if (filterBar) {
+                    filterBar.querySelectorAll(".filter-pill").forEach(function(p) {
+                        p.classList.remove("active");
+                    });
+                }
+                if (btn) {
+                    btn.classList.add("active");
+                }
+            };
+
+            // Staggered card animations
+            var cards = document.querySelectorAll(".card");
+            cards.forEach(function(card) {
+                var index = Array.from(card.parentNode.children).indexOf(card);
+                card.style.animationDelay = (index * 0.06) + "s";
+                card.style.animation = "fadeUp 0.3s ease both";
+                card.style.animationFillMode = "both";
+            });
+
+            // Keyboard navigation
+            document.addEventListener("keydown", function(e) {
+                var tabs = ["places", "restaurants", "activities"];
+                var btns = document.querySelectorAll(".tab-btn");
+                if (e.key === "1" && btns[0]) showSection("places", btns[0]);
+                if (e.key === "2" && btns[1]) showSection("restaurants", btns[1]);
+                if (e.key === "3" && btns[2]) showSection("activities", btns[2]);
+            }, { once: false });
+        }
+
+        // ─── INITIALIZATION ───────────────────────────────────
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPreferences();
+            
+            // Always load content first
+            loadContentAndFilter();
+            
+            // Show preference modal only if user hasn't answered
+            if (!userPreferences.hasAnswered) {
+                document.getElementById('preferenceModal').classList.remove('hidden');
+            } else {
+                document.getElementById('preferenceModal').classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

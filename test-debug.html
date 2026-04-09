@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Debug - Restaurants</title>
+</head>
+<body>
+    <pre id="output" style="background: #f0f0f0; padding: 20px;"></pre>
+    
+    <script>
+        const output = document.getElementById('output');
+        
+        output.innerHTML = 'Loading...\n';
+        
+        // Add timestamps to prevent caching
+        const timestamp = Date.now();
+        
+        Promise.all([
+            fetch('tourism_data.xml?t=' + timestamp).then(r => {
+                output.innerHTML += 'XML loaded: ' + r.status + '\n';
+                return r.text();
+            }),
+            fetch('tourism.xsl?t=' + timestamp).then(r => {
+                output.innerHTML += 'XSLT loaded: ' + r.status + '\n';
+                return r.text();
+            })
+        ]).then(responses => {
+            const xmlText = responses[0];
+            const xsltText = responses[1];
+            
+            const parser = new DOMParser();
+            const xmlDoc = parser.parseFromString(xmlText, 'application/xml');
+            const xsltDoc = parser.parseFromString(xsltText, 'application/xml');
+            
+            output.innerHTML += 'Parsed XML\n';
+            output.innerHTML += 'Parsed XSLT\n';
+            
+            // Check for restaurants in XML
+            const restaurants = xmlDoc.getElementsByTagName('restaurant');
+            output.innerHTML += `XML has ${restaurants.length} restaurants\n\n`;
+            
+            // Transform
+            const processor = new XSLTProcessor();
+            processor.importStylesheet(xsltDoc);
+            const result = processor.transformToFragment(xmlDoc, document);
+            
+            output.innerHTML += 'Transformation done\n';
+            
+            // Count cards in result
+            const temp = document.createElement('div');
+            temp.appendChild(result.cloneNode(true));
+            const allCards = temp.querySelectorAll('.card');
+            output.innerHTML += `Generated ${allCards.length} total cards\n`;
+            
+            const restaurantGrid = temp.querySelector('#grid-restaurants');
+            if (restaurantGrid) {
+                const restaurantCards = restaurantGrid.querySelectorAll('.card');
+                output.innerHTML += `Restaurant grid has ${restaurantCards.length} cards\n\n`;
+                
+                if (restaurantCards.length > 0) {
+                    output.innerHTML += '✓ SUCCESS - Restaurants are being generated!\n';
+                    output.innerHTML += '\nFirst card:\n';
+                    output.innerHTML += restaurantCards[0].outerHTML.substring(0, 500) + '...';
+                } else {
+                    output.innerHTML += '✗ ERROR - No restaurant cards found!\n';
+                    output.innerHTML += '\nRestaurant grid HTML:\n';
+                    output.innerHTML += restaurantGrid.outerHTML.substring(0, 1000);
+                }
+            } else {
+                output.innerHTML += '✗ ERROR - grid-restaurants NOT FOUND!\n';
+            }
+            
+        }).catch(err => {
+            output.innerHTML += 'ERROR: ' + err.message + '\n' + err.stack;
+        });
+    </script>
+</body>
+</html>
